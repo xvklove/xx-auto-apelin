@@ -12,9 +12,9 @@
 #   - Packages/LurosKit/Sources/LurosCore/PackageFileName.swift, and the calls
 #     to it in Packager.swift, ExternalBuild.swift, ChannelHostBackend.swift and
 #     DistributionPackages.swift: a built package is named
-#     `<Package>-<Version>-<flavor>-arm64e.deb`. The `arm64e` is the name alone;
-#     the package's `Architecture` stays `iphoneos-arm64` for rootless and
-#     `iphoneos-arm64e` for roothide.
+#     `<Package>-<Version>-<flavor>-<arch>.deb` — `arm64` for rootless,
+#     `arm64e` for roothide, the control file's `Architecture` without its
+#     `iphoneos-` prefix.
 #   - Packages/LurosAgent/Sources/LurosAgent/Session/NetworkRecovery.swift
 #     (`namesLostConnection`) and AgentSession.swift (`discardFailedAttempt`,
 #     `defaultNetworkRetryDelay` 15 s, `maximumNetworkRetries` 3): a bare

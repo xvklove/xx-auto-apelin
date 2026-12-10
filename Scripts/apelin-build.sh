@@ -22,16 +22,18 @@ case "$APELIN_CONFIGURATION" in
     *) printf '%s\n' 'error: unknown build configuration' >&2; exit 64 ;;
 esac
 case "$APELIN_BOOTSTRAP" in
-    roothide|rootless) ;;
+    roothide) package_architecture=arm64e ;;
+    rootless) package_architecture=arm64 ;;
     *) printf '%s\n' 'error: unknown bootstrap target' >&2; exit 64 ;;
 esac
-# The package's file name, `<Package>-<Version>-<flavor>-arm64e.deb`, read from
+# The package's file name, `<Package>-<Version>-<flavor>-<arch>.deb`, read from
 # the same places the Makefile reads them, so the package this build writes is
 # already named the way every build's package is (PackageFileName in
-# Packages/LurosKit/Sources/LurosCore). The `arm64e` is a naming convention:
-# APELIN_ARCHITECTURE, the control file's Architecture, stays the real one.
+# Packages/LurosKit/Sources/LurosCore). `<arch>` is the control file's
+# Architecture without its `iphoneos-` prefix: `arm64e` for roothide, `arm64`
+# for rootless.
 package_id="$(awk -F= '/^PACKAGE_ID[[:space:]]*:=/ { gsub(/[[:space:]]/, "", $2); print $2; exit }' Makefile)"
 version="$(awk -F= '/^[[:space:]]*MARKETING_VERSION[[:space:]]*=/ { gsub(/[[:space:]]/, "", $2); print $2; exit }' Configuration/Version.xcconfig)"
 : "${package_id:?no PACKAGE_ID in Makefile}" "${version:?no MARKETING_VERSION in Configuration/Version.xcconfig}"
 exec make deb "CONFIGURATION=$configuration" "FLAVOR=$APELIN_BOOTSTRAP" \
-    "DEB_OUTPUT=${APELIN_PACKAGE_DIR:?}/${package_id}-${version}-${APELIN_BOOTSTRAP}-arm64e.deb"
+    "DEB_OUTPUT=${APELIN_PACKAGE_DIR:?}/${package_id}-${version}-${APELIN_BOOTSTRAP}-${package_architecture}.deb"

@@ -281,9 +281,10 @@ public struct Packager: Sendable {
             writer.maintainerScripts[script] = Data(substituted.utf8)
         }
 
-        // `<Package>-<Version>-<flavor>-arm64e.deb`: the one name every build's
-        // package carries (`PackageFileName`). The `arm64e` is a naming
-        // convention; the control file's `Architecture` stays the real one.
+        // `<Package>-<Version>-<flavor>-<arch>.deb`: the one name every build's
+        // package carries (`PackageFileName`). `<arch>` is the control file's
+        // `Architecture` without its `iphoneos-` prefix — `arm64` for rootless,
+        // `arm64e` for roothide.
         guard let name = PackageFileName.distribution(
             package: project.package.id,
             version: project.package.version,

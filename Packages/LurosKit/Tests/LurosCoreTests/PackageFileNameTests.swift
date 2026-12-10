@@ -4,15 +4,18 @@ import XCTest
 /// One naming rule for a built package: the file a build leaves behind, and
 /// the name a package repository holds it by.
 final class PackageFileNameTests: XCTestCase {
-    func testDistributionNameNamesTheTargetAndConventionOnly() {
+    func testDistributionNameNamesTheTargetAndItsArchitecture() {
         XCTAssertEqual(
             PackageFileName.distribution(package: "com.fluoxetine.luros", version: "1.0.4", flavor: "rootless"),
-            "com.fluoxetine.luros-1.0.4-rootless-arm64e.deb",
+            "com.fluoxetine.luros-1.0.4-rootless-arm64.deb",
         )
         XCTAssertEqual(
             PackageFileName.distribution(package: "com.fluoxetine.luros", version: "1.0.4", flavor: "roothide"),
             "com.fluoxetine.luros-1.0.4-roothide-arm64e.deb",
         )
+        XCTAssertEqual(PackageFileName.distributionArchitecture(flavor: "rootless"), "arm64")
+        XCTAssertEqual(PackageFileName.distributionArchitecture(flavor: "roothide"), "arm64e")
+        XCTAssertNil(PackageFileName.distributionArchitecture(flavor: "iphoneos-arm64"))
     }
 
     func testAnEpochIsSpelledAsDpkgNameSpellsIt() {

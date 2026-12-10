@@ -43,6 +43,10 @@ PACKAGE_ARCHITECTURE := iphoneos-arm64
 else
 $(error FLAVOR must be roothide or rootless, got '$(FLAVOR)')
 endif
+# The architecture suffix a build's package file name carries: the control
+# file's Architecture without its `iphoneos-` prefix, so `arm64` for rootless
+# and `arm64e` for roothide.
+PACKAGE_NAME_ARCHITECTURE := $(PACKAGE_ARCHITECTURE:iphoneos-%=%)
 
 CONFIG_DIR          := $(ROOT_DIR)/Configuration
 VERSION_CONFIG      := $(CONFIG_DIR)/Version.xcconfig
@@ -52,13 +56,13 @@ APP_VERSION         := $(call xcconfig_setting,MARKETING_VERSION)
 # Version.xcconfig: CI passes its run number, a local build the commit count.
 # The xcconfig's own number is what an Xcode-run build carries.
 BUILD_NUMBER        ?= $(shell git -C "$(ROOT_DIR)" rev-list --count HEAD 2>/dev/null || echo 1)
-# `<Package>-<Version>-<flavor>-arm64e.deb`: the one name a build's package
+# `<Package>-<Version>-<flavor>-<arch>.deb`: the one name a build's package
 # carries (PackageFileName in Packages/LurosKit/Sources/LurosCore), so what a
 # build leaves behind is already named the way the app, a workspace's build and
-# the share sheet name it. The `arm64e` is a naming convention alone — the
-# control file's Architecture stays PACKAGE_ARCHITECTURE, the real one — and a
+# the share sheet name it. `<arch>` is the control file's Architecture without
+# its `iphoneos-` prefix — `arm64` for rootless, `arm64e` for roothide — and a
 # package repository still holds `<Package>_<Version>_<Architecture>.deb`.
-DEB_OUTPUT          ?= $(ROOT_DIR)/build/Packages/$(PACKAGE_ID)-$(APP_VERSION)-$(FLAVOR)-arm64e.deb
+DEB_OUTPUT          ?= $(ROOT_DIR)/build/Packages/$(PACKAGE_ID)-$(APP_VERSION)-$(FLAVOR)-$(PACKAGE_NAME_ARCHITECTURE).deb
 
 # The clang module holding the SDK's XPC_TYPE_* macros as C functions. Xcode
 # reaches it through SWIFT_INCLUDE_PATHS in Configuration/Base.xcconfig; the

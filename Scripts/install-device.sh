@@ -5,7 +5,7 @@
 # local port to its sshd. A vphone VM answers on its own address, port 22
 # (`make vphone`, which finds it). `Scripts/device.py` runs console scripts there.
 #
-#   Scripts/install-device.sh build/Packages/com.fluoxetine.luros-0.1.0-rootless-arm64e.deb
+#   Scripts/install-device.sh build/Packages/com.fluoxetine.luros-0.1.0-rootless-arm64.deb
 #
 # With --app it puts a built Luros.app over the installed one instead
 # (`make vphone-app`, the inner loop while working on the app): signed as

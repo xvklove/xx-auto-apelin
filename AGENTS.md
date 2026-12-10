@@ -3825,17 +3825,17 @@ What `CHECKLIST.md` asked to be written down, and where the answer lives.
   `@PREFIX@`/`@ROOTFS@` filled and `sh -n` passing, `control.tar.gz`
   (`controlCompression = .gzip`, which the host reads) and `data.tar.zst`. LurosDebArchive brings
   `libarchive.xcframework` into luros-build, reviewed in `Licenses/`.
-- **A build's package is named `<Package>-<Version>-<flavor>-arm64e.deb`**
-  (owner, 2026-12-09), such as
-  `com.fluoxetine.luros-1.0.4-rootless-arm64e.deb` or
+- **A build's package is named `<Package>-<Version>-<flavor>-<arch>.deb`**
+  (owner, 2026-12-09; `arch` corrected by the owner, 2026-12-10), such as
+  `com.fluoxetine.luros-1.0.4-rootless-arm64.deb` or
   `com.fluoxetine.luros-1.0.4-roothide-arm64e.deb`, for the IDE's own
   `make deb` and every project's build alike: `PackageFileName` in
   LurosCore is the one rule, used by `Packager` (luros-build), by
   `ExternalBuild` (which renames the script's one `.deb` inside its
   package folder, bytes untouched) and by the share sheet
-  (`DistributionPackages.shareItems`). The `arm64e` is a naming
-  convention only: the control file's `Architecture` stays
-  `iphoneos-arm64` for rootless and `iphoneos-arm64e` for roothide, and
+  (`DistributionPackages.shareItems`). `<arch>` is the control file's
+  `Architecture` without its `iphoneos-` prefix: `arm64` for rootless and
+  `arm64e` for roothide, and
   the slices in the binaries stay what the toolchain built. A package
   repository is unchanged — `distributionPublish`, a GitHub release and
   the repository's index still take

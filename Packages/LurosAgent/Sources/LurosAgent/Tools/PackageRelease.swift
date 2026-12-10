@@ -130,7 +130,7 @@ public enum PackageRelease {
         for package in packages {
             // A release carries the repository's name,
             // `<Package>_<Version>_<Architecture>.deb`, never the build's own
-            // file name, which is `<Package>-<Version>-<flavor>-arm64e.deb`.
+            // file name, which is `<Package>-<Version>-<flavor>-<arch>.deb`.
             let name = "\(package.packageID)_\(version)_\(package.architecture).deb"
             guard DistributionReleaseRequest.isAssetName(name) else {
                 throw ToolArgumentError("Nothing was released: GitHub renames a release file named \(name), so its package ID cannot be released as it is.")

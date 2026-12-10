@@ -3,12 +3,14 @@ import Foundation
 /// What a built package is called once it leaves a build: one rule, used by
 /// the packager, a workspace's build and the share sheet alike.
 ///
-/// The name is `<Package>-<Version>-<flavor>-arm64e.deb`, such as
-/// `com.fluoxetine.luros-1.0.4-rootless-arm64e.deb` or
-/// `com.fluoxetine.luros-1.0.4-roothide-arm64e.deb`. The `arm64e` in it is a
-/// naming convention alone: the package's `Architecture` field and the slices
-/// in its binaries stay what the target really is — `iphoneos-arm64` for a
-/// rootless package, `iphoneos-arm64e` for a roothide one.
+/// The name is `<Package>-<Version>-<flavor>-<arch>.deb`, such as
+/// `com.fluoxetine.luros-1.0.4-rootless-arm64.deb` or
+/// `com.fluoxetine.luros-1.0.4-roothide-arm64e.deb`. The `arch` in it names
+/// the bootstrap layout the package installs into: `arm64` for a rootless
+/// (`/var/jb`) package, whose `Architecture` is `iphoneos-arm64`, and `arm64e`
+/// for a roothide one, whose `Architecture` is `iphoneos-arm64e`. The package's
+/// `Architecture` field and the slices in its binaries stay what the target
+/// really is.
 ///
 /// A package repository still takes `<Package>_<Version>_<Architecture>.deb`,
 /// the name dpkg-name gives a package (`legacy`); publishing, a GitHub
@@ -27,12 +29,24 @@ public enum PackageFileName {
         version.replacingOccurrences(of: ":", with: "%3a")
     }
 
-    /// `<Package>-<Version>-<flavor>-arm64e.deb`, the name a build's package
+    /// The architecture suffix a distribution name carries, which is the
+    /// control file's `Architecture` without its `iphoneos-` prefix: `arm64`
+    /// for a rootless package, `arm64e` for a roothide one. nil for a flavor
+    /// that is neither.
+    public static func distributionArchitecture(flavor: String) -> String? {
+        switch flavor {
+        case "rootless": return "arm64"
+        case "roothide": return "arm64e"
+        default: return nil
+        }
+    }
+
+    /// `<Package>-<Version>-<flavor>-<arch>.deb`, the name a build's package
     /// and a shared copy of it carry; `flavor` is `rootless` or `roothide`.
     /// nil when a field cannot name a file.
     public static func distribution(package: String, version: String, flavor: String) -> String? {
-        guard flavor == "rootless" || flavor == "roothide" else { return nil }
-        return checked("\(package)-\(escaped(version))-\(flavor)-arm64e.deb", package: package, version: version)
+        guard let architecture = distributionArchitecture(flavor: flavor) else { return nil }
+        return checked("\(package)-\(escaped(version))-\(flavor)-\(architecture).deb", package: package, version: version)
     }
 
     /// `<Package>_<Version>_<Architecture>.deb`, the name a package repository

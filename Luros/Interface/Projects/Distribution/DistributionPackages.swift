@@ -148,7 +148,7 @@ enum DistributionPackages {
         PackageFileName.legacy(package: package, version: version, architecture: architecture)
     }
 
-    /// `<Package>-<Version>-<flavor>-arm64e.deb`, the name a build's package
+    /// `<Package>-<Version>-<flavor>-<arch>.deb`, the name a build's package
     /// carries and a shared copy of it keeps (`PackageFileName`); nil for
     /// fields a file name cannot hold.
     static func distributionFileName(package: String, version: String, bootstrap: BuildBootstrap) -> String? {

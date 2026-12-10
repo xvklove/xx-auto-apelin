@@ -48,7 +48,7 @@ Download the package for your bootstrap from [Releases](https://github.com/11039
 | Bootstrap | Package |
 | --- | --- |
 | roothide | `com.fluoxetine.luros-<version>-roothide-arm64e.deb` |
-| rootless (`/var/jb`) | `com.fluoxetine.luros-<version>-rootless-arm64e.deb` |
+| rootless (`/var/jb`) | `com.fluoxetine.luros-<version>-rootless-arm64.deb` |
 
 iOS or iPadOS 16.0 or later, an A12 chip or later. Irisin and icli don't have to be installed: Luros carries the daemon it installs through and the tool it drives the device with. Which iOS versions and CPUs can run Swift depends on the toolchain release — [Compatibility](Documents/Compatibility.md) lists them.
 

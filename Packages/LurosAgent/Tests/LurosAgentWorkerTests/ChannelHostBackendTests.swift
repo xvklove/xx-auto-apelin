@@ -815,12 +815,12 @@ struct ChannelHostBackendTests {
             ("artifact", LurosCore.JSONValue(encoding: LurosProtocol.BuildArtifact(
                 artifactID: "art-1", digest: "sha256:ab", packageID: "wiki.qaq.hello", version: "0.0.1",
                 buildID: "B-7", bootstrap: "rootless", packagingDigest: "sha256:cd",
-                path: "/var/mobile/Documents/com.fluoxetine.luros/Builds/p/B-7/wiki.qaq.hello-0.0.1-rootless-arm64e.deb", projectID: "p",
+                path: "/var/mobile/Documents/com.fluoxetine.luros/Builds/p/B-7/wiki.qaq.hello-0.0.1-rootless-arm64.deb", projectID: "p",
             ))),
             stateEvent(.succeeded),
         ]))
         let response = try await fixture.backend.build(BuildRequest(context: fixture.context(), configuration: .debug, buildDescriptionDigest: "d"))
         #expect(response.buildID == "B-7")
-        #expect(response.artifacts.first?.name == "wiki.qaq.hello-0.0.1-rootless-arm64e.deb")
+        #expect(response.artifacts.first?.name == "wiki.qaq.hello-0.0.1-rootless-arm64.deb")
     }
 }

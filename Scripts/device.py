@@ -1272,13 +1272,15 @@ def command_shell(target, arguments):
 def app_package_globs(arch):
     """The IDE's package, as `make deb` names it and as it was named before.
 
-    `<Package>-<Version>-<flavor>-arm64e.deb` is the one name a build's
-    package carries (PackageFileName in Packages/LurosKit/Sources/LurosCore);
-    the older `<Package>_<Version>_<Architecture>.deb` is still looked for so
-    a build from before the rename installs.
+    `<Package>-<Version>-<flavor>-<arch>.deb` is the one name a build's
+    package carries (PackageFileName in Packages/LurosKit/Sources/LurosCore):
+    `arm64` for a rootless package, `arm64e` for a roothide one. The older
+    `<Package>_<Version>_<Architecture>.deb` is still looked for so a build
+    from before the rename installs.
     """
     flavor = 'roothide' if arch.endswith('e') else 'rootless'
-    return (f'{BUNDLE_ID}-*-{flavor}-arm64e.deb', f'{BUNDLE_ID}_*_{arch}.deb')
+    name_architecture = 'arm64e' if flavor == 'roothide' else 'arm64'
+    return (f'{BUNDLE_ID}-*-{flavor}-{name_architecture}.deb', f'{BUNDLE_ID}_*_{arch}.deb')
 
 
 def command_install(target, arguments):
@@ -1291,8 +1293,10 @@ def command_install(target, arguments):
         apps = sorted((path for pattern in app_package_globs(arch) for path in PACKAGES.glob(pattern)),
                       key=lambda path: path.stat().st_mtime)
         if not apps:
-            raise HarnessError(f'no {BUNDLE_ID}-*-{"roothide" if arch.endswith("e") else "rootless"}-arm64e.deb '
-                               f'in build/Packages/: run `make deb-{"roothide" if arch.endswith("e") else "rootless"}` first')
+            flavor = 'roothide' if arch.endswith('e') else 'rootless'
+            name_architecture = 'arm64e' if flavor == 'roothide' else 'arm64'
+            raise HarnessError(f'no {BUNDLE_ID}-*-{flavor}-{name_architecture}.deb '
+                               f'in build/Packages/: run `make deb-{flavor}` first')
         chosen.insert(0, apps[-1])
     if arguments.extensions:
         chosen += sorted(PACKAGES.glob(f'{BUNDLE_ID}.dev.*_{arch}.deb'))
